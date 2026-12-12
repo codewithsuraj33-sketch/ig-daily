@@ -97,6 +97,7 @@ async function waitContainer(id, timeoutMs = 180000) {
 // Sab fail ho to error; IG ko public direct image URL chahiye.
 
 async function imgbbUpload(file, key) {
+  if (!key) return null;
   const b64 = readFileSync(file).toString("base64");
   const form = new FormData();
   form.append("key", key);

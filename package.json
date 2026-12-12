@@ -1,0 +1,10 @@
+{
+  "name": "ig-daily",
+  "private": true,
+  "type": "module",
+  "description": "Daily Instagram poster publisher running on GitHub Actions",
+  "scripts": {
+    "post": "node scripts/post.mjs",
+    "test:image": "SKIP_IG=1 node scripts/post.mjs"
+  }
+}

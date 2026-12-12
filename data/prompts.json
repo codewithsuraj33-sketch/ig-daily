@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "title": "Ek Rahasya Shehar",
+      "prompt": "moody cinematic artwork, lone figure under a flickering streetlight in heavy rain, wet asphalt reflections, teal and amber color grade, film noir, shallow depth of field",
+      "caption": "Woh shehar jahan har gali ek kahani sunti hai. Kal raat isi mod par sab kuch badal gaya. 🌧️"
+    },
+    {
+      "title": "Aakhri Station",
+      "prompt": "empty railway platform at dusk, single silhouette with a suitcase, golden station lights fading into fog, cinematic wide shot, warm cold contrast",
+      "caption": "Har safar ki ek manzil hoti hai… par kuch safar bina manzil ke hi yaad reh jaate hain. 🚉"
+    },
+    {
+      "title": "Neon Nights",
+      "prompt": "young man in leather jacket walking through neon-lit narrow lane, pink and blue reflections on wet ground, retro cinematic look, moody atmosphere",
+      "caption": "Raat, neon aur ek adhura faisla. Kuch raatein kabhi khatam nahi hoti. 🌃"
+    },
+    {
+      "title": "Pahaadon Ke Peeche",
+      "prompt": "misty mountain road, old jeep with headlights cutting through fog, pine forest, dawn light, cinematic landscape, muted green tones",
+      "caption": "Pahaadon ke peeche kya hai? Kuch jawab dhoondhne nahi, chhodne jaate hain. 🏔️"
+    },
+    {
+      "title": "Sheeshe Ka Ghar",
+      "prompt": "woman standing by a rain-streaked window, city lights bokeh outside, soft blue interior light, emotional cinematic portrait, film still",
+      "caption": "Sheeshe ke ghar mein rehne wale ko patthar phenkne ka darr nahi hota… bas apna hi chehra dikh jaata hai. 🪞"
+    },
+    {
+      "title": "Andhere Ka Raasta",
+      "prompt": "long empty highway at night, single car headlights vanishing into darkness, starry sky, minimal composition, cool cinematic grade",
+      "caption": "Kahin pahunchne ki jaldi nahi… bas raasta khatam na ho. 🌌"
+    },
+    {
+      "title": "Baarish Ki Ek Dastaan",
+      "prompt": "two silhouettes sharing one umbrella on a bridge, heavy monsoon rain, warm bokeh background, romantic cinematic mood, soft grain",
+      "caption": "Kuch log chhatri lenders nahi hote… wo baarish mein bheegne ka bahana dhoondhte hain. ☔"
+    },
+    {
+      "title": "City of Ghosts",
+      "prompt": "deserted industrial warehouse, shafts of dusty light, single chair in center, eerie cinematic atmosphere, desaturated tones",
+      "caption": "Har shehar ke andar ek alag shehar hota hai — jahan sirf yaadein rehti hain. 🏚️"
+    },
+    {
+      "title": "Aakhri Frame",
+      "prompt": "old cinema hall interior, single projector beam through haze, empty red seats, nostalgic cinematic lighting, film grain",
+      "caption": "Film khatam hui, lights on hui… par kahani screen se utar kar andar reh gayi. 🎞️"
+    },
+    {
+      "title": "Dhoop Chhaon",
+      "prompt": "silhouette walking through long shadows under a canopy of trees, golden hour sunbeams, dust particles in air, poetic cinematic shot",
+      "caption": "Zindagi bhi cinema jaisi hai — dhoop chhaon ka khel, bas interval ke baad kahani badal jaati hai. 🌤️"
+    },
+    {
+      "title": "The Last Call",
+      "prompt": "phone booth at night in empty street, rain, single warm light, mysterious cinematic composition, dark blue tone",
+      "caption": "Ek call jo kabhi nahi aayi… aur ek awaaz jo kabhi nahi gayi. ☎️"
+    },
+    {
+      "title": "Khaali Kamra",
+      "prompt": "empty room with a single suitcase and open window, curtains blowing, morning light and dust, melancholic film still",
+      "caption": "Ghar tab bhi ghar rehta hai jab sab chale jaate hain? 🪟"
+    },
+    {
+      "title": "Sapno Ka Shehar",
+      "prompt": "aerial view of a glowing city at night from a rooftop, tiny figure standing at the edge, dreamy cinematic scale, cyan and orange",
+      "caption": "Sapne bade shehron mein nahi… un logon ke andar rehte hain jo unhe dekhne ki himmat rakhte hain. 🌆"
+    },
+    {
+      "title": "Khamoshi",
+      "prompt": "close-up portrait of a man in profile, half face in shadow, single hard light, intense cinematic expression, black background",
+      "caption": "Kuch baatein kahi nahi jaati… bas nazar aa jaati hain. 🤫"
+    },
+    {
+      "title": "Aandhi",
+      "prompt": "storm clouds over a small village, lone hut with warm light inside, dramatic sky, wide cinematic landscape, high contrast",
+      "caption": "Aandhi ke baad hi pata chalta hai kaun kitna mazboot khada tha. 🌪️"
+    },
+    {
+      "title": "Raat Ka Aakhri Show",
+      "prompt": "neon motel sign at night, vintage car parked below, light rain, cinematic americana, purple and red glow",
+      "caption": "Kuch kahaniyan raat ke aakhri show mein hi sahi lagti hain. 🌙"
+    },
+    {
+      "title": "Wapsi",
+      "prompt": "bullock cart on a dusty village road at sunset, long shadows, warm earthy tones, nostalgic Indian cinematic frame",
+      "caption": "Jahan se nikle the, wapas lautne ka raasta sabse lamba hota hai. 🌅"
+    },
+    {
+      "title": "Do Raaste",
+      "prompt": "fork in a dirt road through tall grass at golden hour, one path sunlit one shaded, minimalist cinematic composition",
+      "caption": "Zindagi mein har mod par ek chunav hota hai — aur har chunav ek alvida bhi. 🛤️"
+    },
+    {
+      "title": "Aankhon Mein Samandar",
+      "prompt": "woman looking at the sea from a cliff at dawn, wind in hair, vast ocean, soft pastel sky, emotional cinematic wide shot",
+      "caption": "Kuch aankhein samandar jaisi hoti hain — gehri, shaant, aur bahut door tak. 🌊"
+    },
+    {
+      "title": "Aakhri Farmaan",
+      "prompt": "dark royal court interior, single figure on a throne in shadow, dramatic side lighting, epic cinematic mood, deep reds",
+      "caption": "Taaron ko chhod kar takht tak… har safar ka ek daam hota hai. 👑"
+    }
+  ]
+}

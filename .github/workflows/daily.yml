@@ -1,0 +1,53 @@
+name: daily-ig-post
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST. GitHub 5-20 min late kar sakta hai.
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      no_publish:
+        description: "Container banao, publish mat karo (test)"
+        type: boolean
+        default: false
+      skip_ig:
+        description: "Sirf image + hosting test karo"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ig-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Post to Instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          NO_PUBLISH: ${{ inputs.no_publish && '1' || '0' }}
+          SKIP_IG: ${{ inputs.skip_ig && '1' || '0' }}
+        run: node scripts/post.mjs
+
+      - name: Persist state
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "ig-daily-bot"
+          git config user.email "ig-daily-bot@users.noreply.github.com"
+          git add data/state.json
+          git diff --cached --quiet && echo "no state change" && exit 0
+          git commit -m "log: $(date -u +%F) post"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

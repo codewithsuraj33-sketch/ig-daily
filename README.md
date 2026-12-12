@@ -39,6 +39,16 @@ email bhej dega. Naya token:
 Agar Meta "API access blocked (200/5258005)" de raha ho to token nahi, **app**
 block/restrict hua hai — naya Meta app banana padega.
 
+## Image hosting
+
+IG ko public direct image URL chahiye. Script ye order try karta hai:
+
+1. **ImgBB** — agar `IMGBB_API_KEY` secret set ho (sabse reliable).
+2. **GitHub raw** — repo public hai, `images/` me commit karke raw URL use hota hai (default, bina extra account).
+3. **catbox** — datacenter IPs block karta hai, isliye Actions me fail hota hai. Sirf local fallback.
+
+Agar IG raw.githubusercontent.com ka URL reject kare, to ImgBB key add karo (imgbb.com → API).
+
 ## Queue me apne images daalna
 
 `data/queue.json`:

@@ -93,7 +93,57 @@ async function waitContainer(id, timeoutMs = 180000) {
 }
 
 // ---------- hosting ----------
-async function upload(file) {
+// Priority: ImgBB (agar key ho) -> GitHub raw (Actions me) -> catbox -> litterbox.
+// Sab fail ho to error; IG ko public direct image URL chahiye.
+
+async function imgbbUpload(file, key) {
+  const b64 = readFileSync(file).toString("base64");
+  const form = new FormData();
+  form.append("key", key);
+  form.append("image", b64);
+  const res = await fetch("https://api.imgbb.com/1/upload", { method: "POST", body: form });
+  const json = await res.json().catch(() => ({}));
+  const url = json?.data?.url;
+  if (!json.success || !url) throw new Error(`ImgBB: ${json?.error?.message || res.status}`);
+  return url;
+}
+
+async function githubUpload(file, name) {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const token = process.env.GITHUB_TOKEN;
+  if (!repo || !token) return null;
+
+  const branch = process.env.GITHUB_REF_NAME || "main";
+  const path = `images/${today()}-${name}.jpg`;
+  const b64 = readFileSync(file).toString("base64");
+
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ message: `asset: ${path}`, content: b64, branch }),
+  });
+  if (!res.ok) {
+    log(`  GitHub asset upload failed: ${res.status} ${(await res.text()).slice(0, 160)}`);
+    return null;
+  }
+
+  const url = `https://raw.githubusercontent.com/${repo}/${branch}/${path}`;
+  for (let i = 0; i < 10; i++) {
+    const h = await fetch(url, { method: "HEAD" });
+    const type = h.headers.get("content-type") || "";
+    if (h.ok && type.startsWith("image/")) return url;
+    log(`  waiting for raw asset… (${h.status} ${type})`);
+    await sleep(3000);
+  }
+  return null;
+}
+
+async function catboxUpload(file) {
   const bytes = readFileSync(file);
   const name = basename(file);
 
@@ -103,7 +153,7 @@ async function upload(file) {
   let txt = (await (await fetch("https://catbox.moe/user/api.php", { method: "POST", body: c })).text()).trim();
   if (/^https:\/\/files\.catbox\.moe\//.test(txt)) return txt;
 
-  log("catbox failed, trying litterbox…", txt.slice(0, 120));
+  log("  catbox failed, trying litterbox…", txt.slice(0, 120));
   const l = new FormData();
   l.append("reqtype", "fileupload");
   l.append("time", "1h");
@@ -111,7 +161,29 @@ async function upload(file) {
   txt = (await (await fetch("https://litterbox.catbox.moe/resources/internals/api.php", { method: "POST", body: l })).text()).trim();
   if (/^https:\/\/litter\.catbox\.moe\//.test(txt)) return txt;
 
-  throw new Error(`Upload failed: ${txt.slice(0, 200)}`);
+  throw new Error(`catbox/litterbox: ${txt.slice(0, 160)}`);
+}
+
+async function upload(file, name) {
+  const errors = [];
+  const strategies = [
+    ["imgbb", () => imgbbUpload(file, process.env.IMGBB_API_KEY)],
+    ["github", () => githubUpload(file, name)],
+    ["catbox", () => catboxUpload(file)],
+  ];
+
+  for (const [label, fn] of strategies) {
+    try {
+      const url = await fn();
+      if (!url) continue; // strategy not configured
+      log(`  hosted via ${label}`);
+      return url;
+    } catch (e) {
+      log(`  ${label} failed: ${e.message.slice(0, 160)}`);
+      errors.push(`${label}: ${e.message}`);
+    }
+  }
+  throw new Error(`All upload strategies failed:\n${errors.join("\n")}`);
 }
 
 // ---------- content ----------
@@ -229,7 +301,7 @@ const st = statSync(cleaned);
 log("image:", cleaned, `${(st.size / 1024).toFixed(0)} KB`);
 if (st.size < MIN_BYTES) throw new Error("Image under IG minimum size");
 
-const publicUrl = await upload(cleaned);
+const publicUrl = await upload(cleaned, item.id);
 log("hosted:", publicUrl);
 
 if (process.env.SKIP_IG === "1") {
